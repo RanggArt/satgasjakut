@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan Penyelamatan – Damkar Jakarta Utara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700;800&family=JetBrains+Mono:wght=400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+  <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; cursor: pointer;">
+    <div class="logo-flame" title="Kembali ke Beranda">
+      <img src="logo.png" alt="Logo Kebakaran" onerror="this.src='https://placehold.co/44x44/c0392b/ffffff?text=F'"/>
+    </div>
+    <div class="header-text">
+      <h1>DAMKAR JAKARTA UTARA</h1>
+      <p>REKAPITULASI DATA OPERASI PENYELAMATAN (RESCUE)</p>
+    </div>
+  </a>
+      
+      <div class="nav-buttons" style="margin-left: auto; display: flex; gap: 8px;">
+        <a href="kebakaran.html" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; text-decoration: none; white-space: nowrap; transition: all 0.2s;" onmouseover="this.style.color='#fff'; this.style.borderColor='rgba(192,57,43,0.4)'; this.style.background='rgba(192,57,43,0.1)'" onmouseout="this.style.color='var(--muted)'; this.style.borderColor='rgba(255,255,255,0.08)'; this.style.background='rgba(255,255,255,0.03)'">🔥 Kebakaran</a>
+        <a href="penyelamatan.html" style="background: rgba(230,126,34,0.2); border: 1px solid rgba(230,126,34,0.4); color: #f5b041; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; text-decoration: none; white-space: nowrap;">🚨Penyelamatan</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="title-banner" style="background: var(--surface); position: relative;">
+      <div class="title-content" style="border-left: 4px solid var(--orange); padding-left: 15px;">
+        <h2>Dashboard Rekapitulasi Operasi Penyelamatan (Rescue)</h2>
+        <p>Halaman ini disiapkan sebagai wadah log penanganan aksi penyelamatan non-kebakaran.</p>
+      </div>
+    </div>
+
+    <div style="text-align: center; padding: 80px 20px; background: var(--surface); border: 1px dashed var(--border); border-radius: 14px; margin-top: 20px;">
+      <span style="font-size: 80px;">🚧</span>
+      <h3 style="margin-top: 20px; color: #fff; font-weight: 700;">Sedang dalam pembangunan</h3>
+      <p style="color: var(--muted); font-size: 13px; margin-top: 8px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+        Modul data dan grafik visual khusus penyelamatan (rescue) saat ini dinonaktifkan sementara agar tidak memicu konflik modul lokal browser.
+      </p>
+      <br>
+      <a href="index.html" style="display: inline-block; background: linear-gradient(135deg, var(--red-dark), var(--red)); border: none; color: #fff; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-size: 13px; font-weight: 700; box-shadow: 0 4px 14px rgba(192,57,43,0.3); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+        Kembali Ke Dashboard Kebakaran
+      </a>
+    </div>
+  </main>
+
+<footer>
+    <div class="footer-inner" style="text-align: center;">
+      <p class="footer-quote" style="margin-bottom: 15px;">Choose a job you love, you'll never have to work a day in your life</p>
+      <div class="footer-author" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: 14px; margin-top: 10px;">
+        <div class="footer-name" style="text-align: center;">
+          <strong>Suku Dinas GULKARMAT Jakarta Utara</strong>
+          <span style="display: block; margin-top: 2px;">Dinas Penanggulangan Kebakaran & Penyelamatan Prov. DKI Jakarta</span>
+        </div>
+        
+        <div class="footer-credit" style="display: flex; align-items: center; justify-content: center; gap: 12px; border-top: 1px solid rgba(230,126,34,0.3); padding-top: 12px; width: 100%; max-width: 320px; margin: 0 auto;">
+          <img src="ranggariswanto.png" alt="Foto Rangga Riswanto" id="avatarBtnRescue" onerror="this.src='https://placehold.co/42x42/1e2128/ffffff?text=RR'" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--orange); background: var(--surface); cursor: pointer; transition: all 0.25s ease;" onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 0 12px rgba(230,126,34,0.6)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';" onclick="const m=document.getElementById('photoModalRescue'); const mi=document.getElementById('modalImgRescue'); mi.src='ranggariswanto.png'; m.style.display='flex';">
+          
+          <div style="text-align: left; font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--muted);">
+            Dirancang & Dibangun Oleh:
+            <strong style="color: #fff; display: block; font-size: 12px; margin: 1px 0;">Rangga Riswanto</strong>
+            <span style="font-size: 10px; display: block;">Satgas Kelurahan Sukapura</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="photoModalRescue" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(8px); cursor:pointer;" onclick="this.style.display='none';">
+    <img id="modalImgRescue" src="ranggariswanto.png" alt="Zoom Foto" style="max-width:88vw; max-height:88vh; border-radius:16px; box-shadow:0 24px 80px rgba(0,0,0,.7); object-fit:contain;">
+  </div>
+
+</body>
+</html>

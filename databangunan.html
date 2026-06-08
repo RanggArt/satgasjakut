@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspeksi Proteksi Bangunan – Damkar Jakarta Utara</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700;800&family=JetBrains+Mono:wght=400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Aksen khusus warna teal/toska untuk tema inspeksi bangunan */
+    :root {
+      --teal: #1abc9c;
+      --teal-dark: #16a085;
+      --teal-bg: rgba(26, 188, 156, 0.12);
+    }
+    .badge-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid rgba(26,188,156,0.2); }
+    .btn-cetak-teal {
+      background: linear-gradient(135deg, var(--teal-dark), var(--teal));
+      border: none; color: #fff; padding: 12px 24px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: all 0.25s ease; box-shadow: 0 4px 14px rgba(26,188,156,0.25);
+    }
+    .btn-cetak-teal:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,188,156,0.4); }
+  </style>
+</head>
+<body>
+
+  <header style="background: linear-gradient(135deg, #091c18 0%, #0e2e28 40%, #091c18 100%); border-bottom: 1px solid rgba(26,188,156,0.3);">
+    <div class="header-inner">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; cursor: pointer;">
+        <div class="logo-flame" id="logoBtn" title="Kembali ke Beranda Utama" style="border: 2px solid var(--teal); background: rgba(26,188,156,0.1);">
+          <img src="logo.png" alt="Logo Damkar" onerror="this.src='https://placehold.co/44x44/1abc9c/ffffff?text=B'"/>
+        </div>
+        <div class="header-text">
+          <h1>DAMKAR JAKARTA UTARA</h1>
+          <p>SISTEM INSPEKSI PROTEKSI KEBAKARAN BANGUNAN GEDUNG</p>
+        </div>
+      </a>
+      
+      <div class="nav-buttons" style="margin-left: auto; display: flex; gap: 8px;">
+        <a href="kebakaran.html" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; text-decoration: none; white-space: nowrap; transition: all 0.2s;" onmouseover="this.style.color='#fff'; this.style.borderColor='rgba(192,57,43,0.4)'; this.style.background='rgba(192,57,43,0.1)'" onmouseout="this.style.color='var(--muted)'; this.style.borderColor='rgba(255,255,255,0.08)'; this.style.background='rgba(255,255,255,0.03)'">🔥 Kebakaran</a>
+        <a href="penyelamatan.html" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; text-decoration: none; white-space: nowrap; transition: all 0.2s;" onmouseover="this.style.color='#fff'; this.style.borderColor='rgba(230,126,34,0.4)'; this.style.background='rgba(230,126,34,0.1)'" onmouseout="this.style.color='var(--muted)'; this.style.borderColor='rgba(255,255,255,0.08)'; this.style.background='rgba(255,255,255,0.03)'">🧭 Penyelamatan</a>
+        <a href="databangunan.html" style="background: rgba(26,188,156,0.2); border: 1px solid rgba(26,188,156,0.4); color: #1abc9c; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; text-decoration: none; white-space: nowrap;">🏢 Data Bangunan</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 1400px; margin: 0 auto; padding: 24px;">
+    <div class="title-banner" style="background: var(--surface); border: 1px solid var(--border);">
+      <div class="title-content" style="border-left: 4px solid var(--teal);">
+        <h2>Dashboard Pemeriksaan Keselamatan & Proteksi Gedung</h2>
+        <p>Suku Dinas Penanggulangan Kebakaran dan Penyelamatan Kota Administrasi Jakarta Utara</p>
+      </div>
+      <div class="title-stats">
+        <div class="stat-chip" style="background: var(--teal-bg); border-color: rgba(26,188,156,0.3);">
+          <span class="num" id="totalInspeksiTop" style="color: var(--teal);">0</span>
+          <span class="lbl">Total Gedung</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div>
+        <label for="sel-tahun">Tahun: </label>
+        <select id="sel-tahun">
+          <option value="2026">2026</option>
+          <option value="2025">2025</option>
+        </select>
+      </div>
+      <div>
+        <label for="sel-bulan">Bulan: </label>
+        <select id="sel-bulan">
+          <option value="all">Semua Bulan</option>
+          <option value="Januari">Januari</option>
+          <option value="Februari">Februari</option>
+          <option value="Maret">Maret</option>
+          <option value="April">April</option>
+          <option value="Mei">Mei</option>
+          <option value="Juni">Juni</option>
+          <option value="Juli">Juli</option>
+          <option value="Agustus">Agustus</option>
+          <option value="September">September</option>
+          <option value="Oktober">Oktober</option>
+          <option value="November">November</option>
+          <option value="Desember">Desember</option>
+        </select>
+      </div>
+      <div>
+        <label for="sel-kec">Kecamatan: </label>
+        <select id="sel-kec">
+          <option value="all">Semua Kecamatan</option>
+          <option value="Penjaringan">Penjaringan</option>
+          <option value="Tanjung Priok">Tanjung Priok</option>
+          <option value="Koja">Koja</option>
+          <option value="Cilincing">Cilincing</option>
+          <option value="Pademangan">Pademangan</option>
+          <option value="Kelapa Gading">Kelapa Gading</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stats-card" style="--accent: var(--teal)">
+        <div class="sc-label">Gedung Diperiksa (Filtered)</div>
+        <div class="sc-val" id="sc-total">0</div>
+        <div class="sc-sub">Berdasarkan opsi filter aktif</div>
+      </div>
+      <div class="stats-card" style="--accent: var(--green)">
+        <div class="sc-label">Sistem Proteksi Aman</div>
+        <div class="sc-val" id="sc-aman" style="color: var(--green);">0</div>
+        <div class="sc-sub">Memenuhi kriteria kelaikan</div>
+      </div>
+      <div class="stats-card" style="--accent: var(--red)">
+        <div class="sc-label">Rekomendasi Perbaikan</div>
+        <div class="sc-val" id="sc-perbaikan" style="color: var(--red);">0</div>
+        <div class="sc-sub">Temuan masalah sistem proteksi</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h3>Sebaran Lokasi Inspeksi</h3>
+        <p>Proporsi objek pemeriksaan berdasarkan wilayah kecamatan</p>
+        <div class="chart-wrap">
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="legend-grid" id="pieLegend"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Status Kondisi Kelaikan</h3>
+        <p>Perbandingan jumlah gedung Aman vs Rekomendasi Perbaikan</p>
+        <div class="chart-wrap">
+          <canvas id="barChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-section">
+      <div class="table-section-header">
+        <h3>Logbook Hasil Inspeksi Proteksi Kebakaran</h3>
+        <span class="badge badge-teal" id="table-filter-label">Menampilkan Semua Data</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 50px;">No</th>
+            <th>Nama Gedung / Instansi</th>
+            <th>Alamat / Kelurahan</th>
+            <th>Jenis / Fungsi Bangunan</th>
+            <th>Status Kelaikan Proteksi</th>
+            <th>Rekomendasi / Catatan Khusus Petugas</th>
+            <th>Tanggal Inspeksi</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          </tbody>
+      </table>
+    </div>
+
+    <div class="download-section">
+      <h3>Pusat Unduhan Laporan Cetak Inspeksi Fisik (PDF)</h3>
+      <p>Pilih wilayah kerja untuk dicetak secara fisik. Output PDF otomatis memuat kolom tanda tangan resmi Kepala Satuan Tugas (Kasatgas) Kelurahan masing-masing.</p>
+      
+      <div class="pdf-form">
+        <div class="pdf-form-row">
+          <div class="pdf-field">
+            <span class="pdf-label">Tahun Anggaran</span>
+            <select id="pdf-tahun">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+          <div class="pdf-field">
+            <span class="pdf-label">Sektor / Kecamatan</span>
+            <select id="pdf-kec">
+              <option value="all">— Semua Kecamatan —</option>
+              <option value="Penjaringan">Penjaringan</option>
+              <option value="Tanjung Priok">Tanjung Priok</option>
+              <option value="Koja">Koja</option>
+              <option value="Cilincing">Cilincing</option>
+              <option value="Pademangan">Pademangan</option>
+              <option value="Kelapa Gading">Kelapa Gading</option>
+            </select>
+          </div>
+          <div class="pdf-field">
+            <span class="pdf-label">Kelurahan Kerja</span>
+            <select id="pdf-kel" disabled>
+              <option value="all">— Semua Kelurahan —</option>
+            </select>
+          </div>
+          <div class="pdf-field">
+            <span class="pdf-label">Periode Bulan</span>
+            <select id="pdf-bulan">
+              <option value="all">— Semua Bulan (Jan-Des) —</option>
+              <option value="Januari">Januari</option>
+              <option value="Februari">Februari</option>
+              <option value="Maret">Maret</option>
+              <option value="April">April</option>
+              <option value="Mei">Mei</option>
+              <option value="Juni">Juni</option>
+              <option value="Juli">Juli</option>
+              <option value="Agustus">Agustus</option>
+              <option value="September">September</option>
+              <option value="Oktober">Oktober</option>
+              <option value="November">November</option>
+              <option value="Desember">Desember</option>
+            </select>
+          </div>
+        </div>
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-top:20px;">
+          <div class="pdf-preview-bar" style="border-left-color: var(--teal);">
+            <span class="pdf-preview-label">Target Output Laporan:</span>
+            <span class="pdf-preview-val" id="pdf-preview-val">Semua Sektor · Semua Kelurahan · Semua Periode</span>
+          </div>
+          <button class="btn-cetak-teal" id="downloadPdfBtn">Cetak Logbook Inspeksi (PDF)</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner" style="text-align: center; padding: 32px 24px; background: #0b0c0e; border-top: 1px solid var(--border); margin-top: 40px;">
+      <p class="footer-quote" style="margin-bottom: 15px; font-style: italic; color: var(--muted); font-size: 13px;">"Choose a job you love, you'll never have to work a day in your life"</p>
+      
+      <div class="footer-author" style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; gap: 14px;">
+        <div class="footer-name" style="text-align: center; color: var(--muted); font-size: 12px;">
+          <strong style="color: #fff; display: block; font-size: 13px; margin-bottom: 2px;">Suku Dinas GULKARMAT Jakarta Utara</strong>
+          Dinas Penanggulangan Kebakaran & Penyelamatan Prov. DKI Jakarta
+        </div>
+        
+        <div class="footer-credit" style="display: flex; align-items: center; justify-content: center; gap: 12px; border-top: 1px solid rgba(26,188,156,0.2); padding-top: 16px; width: 100%; max-width: 320px; margin: 0 auto;">
+          <img src="ranggariswanto.png" alt="Foto Rangga Riswanto" id="avatarBtn" onerror="this.src='https://placehold.co/42x42/1e2128/ffffff?text=RR'" style="width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--teal); background: var(--surface); cursor: pointer; transition: all 0.25s ease;" onmouseover="this.style.transform='scale(1.15)'; this.style.boxShadow='0 0 12px rgba(26,188,156,0.5)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+          
+          <div style="text-align: left; font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--muted); line-height: 1.4;">
+            Dirancang & Dibangun Oleh:
+            <strong style="color: #fff; display: block; font-size: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; margin: 1px 0;">Rangga Riswanto</strong>
+            <span style="font-size: 10px; display: block; color: var(--muted);">Satgas Kelurahan Sukapura</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="photo-modal" id="photoModal">
+    <img id="modalImg" src="ranggariswanto.png" alt="Profile Zoom">
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="script-bangunan.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Informasi Laporan Satgas Damkar Jakarta Utara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;600;700;800&family=JetBrains+Mono:wght=500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg: #0d0e10;
+      --surface: #16181c;
+      --text: #f0f0f0;
+      --muted: #8a8f9a;
+      --red: #c0392b;
+      --orange: #e67e22;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    /* Wadah utama untuk efek partikel background */
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    /* Konten menu utama di atas background */
+    .main-container {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .logo-container {
+      margin-bottom: 24px;
+    }
+    
+    .logo-container img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 20px rgba(192,57,43,0.5));
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 48px;
+      text-transform: uppercase;
+    }
+
+    /* Grid Pilihan Laman */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background: rgba(22, 24, 28, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-decoration: none;
+      color: var(--text);
+      backdrop-filter: blur(8px);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-card .icon {
+      font-size: 40px;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .menu-card p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Efek Hover Laman Kebakaran */
+    .card-kebakaran:hover {
+      border-color: rgba(192, 57, 43, 0.5);
+      box-shadow: 0 12px 30px rgba(192, 57, 43, 0.15);
+      transform: translateY(-4px);
+    }
+    .card-kebakaran:hover .icon { transform: scale(1.15); }
+
+    /* Efek Hover Laman Penyelamatan */
+    .card-penyelamatan:hover {
+      border-color: rgba(230, 126, 34, 0.5);
+      box-shadow: 0 12px 30px rgba(230, 126, 34, 0.15);
+      transform: translateY(-4px);
+    }
+    .card-penyelamatan:hover .icon { transform: scale(1.15); }
+
+    @media (max-width: 560px) {
+      .menu-grid { grid-template-columns: 1fr; gap: 16px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="particles-js"></div>
+
+  <div class="main-container">
+    <div class="logo-container">
+      <img src="logo.png" alt="Logo Damkar" onerror="this.src='https://placehold.co/100x100/c0392b/ffffff?text=DAMKAR'"/>
+    </div>
+    <h1>SATGAS DAMKAR JAKARTA UTARA</h1>
+    <p class="subtitle">Sistem Informasi Laporan Satgas Damkar Jakut </p>
+
+    <<div class="menu-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1200px; margin: 40px auto; padding: 0 20px;">
+      
+      <a href="kebakaran.html" class="menu-card fire" style="background: var(--surface); border: 1px solid rgba(192,57,43,0.2); border-radius: 16px; padding: 40px 24px; text-align: center; text-decoration: none; color: inherit; transition: all 0.3s ease; display: block; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='var(--red)'; this.style.boxShadow='0 12px 28px rgba(192,57,43,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(192,57,43,0.2)'; this.style.boxShadow='none'">
+        <div style="font-size: 48px; margin-bottom: 16px;">🔥</div>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px;">DATA KEBAKARAN</h3>
+        <p style="font-size: 13px; color: var(--muted); line-height: 1.5;">laporan rekapitulasi bulanan & cetak logbook PDF.</p>
+      </a>
+
+      <a href="penyelamatan.html" class="menu-card rescue" style="background: var(--surface); border: 1px solid rgba(230,126,34,0.2); border-radius: 16px; padding: 40px 24px; text-align: center; text-decoration: none; color: inherit; transition: all 0.3s ease; display: block; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='var(--orange)'; this.style.boxShadow='0 12px 28px rgba(230,126,34,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(230,126,34,0.2)'; this.style.boxShadow='none'">
+        <div style="font-size: 48px; margin-bottom: 16px;">🧭</div>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px;">DATA PENYELAMATAN</h3>
+        <p style="font-size: 13px; color: var(--muted); line-height: 1.5;">Laporan operasi rescue non-kebakaran.</p>
+      </a>
+
+      <a href="databangunan.html" class="menu-card bangunan" style="background: var(--surface); border: 1px solid rgba(26,188,156,0.2); border-radius: 16px; padding: 40px 24px; text-align: center; text-decoration: none; color: inherit; transition: all 0.3s ease; display: block; position: relative; overflow: hidden;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='#1abc9c'; this.style.boxShadow='0 12px 28px rgba(26,188,156,0.15)'" onmouseout="this.style.transform='translateY(0)'; this.style.borderColor='rgba(26,188,156,0.2)'; this.style.boxShadow='none'">
+        <div style="font-size: 48px; margin-bottom: 16px;">🏢</div>
+        <h3 style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 8px;">DATA BANGUNAN</h3>
+        <p style="font-size: 13px; color: var(--muted); line-height: 1.5;">Laporan pendataan proteksi kebakaran pada bangunan</p>
+      </a>
+
+    </div>
+</div>
+
+  <footer style="position: fixed; bottom: 15px; left: 0; width: 100%; z-index: 20; text-align: center; padding: 0 20px; pointer-events: none;">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; border-top: 1px solid rgba(192,57,43,0.2); padding-top: 12px; max-width: 300px; margin: 0 auto; pointer-events: auto;">
+      <img src="ranggariswanto.png" alt="Foto Rangga Riswanto" onerror="this.src='https://placehold.co/38x38/16181c/ffffff?text=RR'" style="width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--red); background: var(--surface);">
+      
+      <div style="text-align: left; font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--muted); line-height: 1.4;">
+        Dirancang & Dibangun Oleh:
+        <strong style="color: #fff; display: block; font-size: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; margin-top: 1px;">Rangga Riswanto</strong>
+      </div>
+    </div>
+  </footer>
+    
+
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  
+  <script>
+    /* 1. Konfigurasi Partikel Background (Pecahan Api & Titik) */
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 70, density: { enable: true, value_area: 800 } },
+        color: { value: ["#ffffff", "#e67e22", "#c0392b"] },
+        shape: { type: "circle" },
+        opacity: { value: 0.4, random: true },
+        size: { value: 2.5, random: true },
+        line_linked: { enable: true, distance: 150, color: "#8a8f9a", opacity: 0.1, width: 1 },
+        move: { enable: true, speed: 2, direction: "none", random: true, straight: false, out_mode: "out", bounce: false }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: {
+          onhover: { enable: true, mode: "grab" },
+          onclick: { enable: true, mode: "push" },
+          resize: true
+        },
+        modes: { grab: { distance: 180, line_linked: { opacity: 0.35 } }, push: { particles_nb: 4 } }
+      },
+      retina_detect: true
+    });
+
+    /* 2. Sistem Jejak Kursor (Percikan Api & Asap) */
+    const createCursorTrail = (e) => {
+      // Ambil posisi kursor relatif terhadap layar
+      const x = e.clientX;
+      const y = e.clientY;
+      
+      // Hitung kecepatan kursor untuk menentukan intensitas efek
+      const dx = Math.abs(e.movementX);
+      const dy = Math.abs(e.movementY);
+      const speed = Math.sqrt(dx * dx + dy * dy);
+
+      // Batasi jumlah partikel agar tidak lag
+      const particleCount = Math.min(Math.floor(speed / 3) + 1, 8);
+
+      for (let i = 0; i < particleCount; i++) {
+        // Buat elemen partikel (percikan api)
+        const spark = document.createElement("div");
+        spark.style.position = "absolute";
+        spark.style.width = Math.random() * 4 + 2 + "px"; // Ukuran acak
+        spark.style.height = spark.style.width;
+        spark.style.left = x + (Math.random() - 0.5) * 15 + "px"; // Posisi acak sekitar kursor
+        spark.style.top = y + (Math.random() - 0.5) * 15 + "px";
+        spark.style.background = `radial-gradient(circle, #e67e22 0%, #c0392b 70%)`; // Warna percikan
+        spark.style.borderRadius = "50%";
+        spark.style.boxShadow = "0 0 10px rgba(192, 57, 43, 0.8)";
+        spark.style.pointerEvents = "none"; // Jangan ganggu klik kursor
+        spark.style.zIndex = "5"; // Di bawah menu, di atas partikel dasar
+
+        // Animasi (percikan jatuh dan memudar)
+        spark.style.transition = `transform ${Math.random() * 0.4 + 0.4}s ease-out, opacity ${Math.random() * 0.4 + 0.4}s ease-out`;
+        spark.style.opacity = "0.9";
+
+        document.body.appendChild(spark);
+
+        // Berikan waktu sedikit sebelum memulai animasi jatuh
+        setTimeout(() => {
+          const fallDistance = Math.random() * 80 + 30; // Jarak jatuh
+          spark.style.transform = `translateY(${fallDistance}px) scale(0.2)`;
+          spark.style.opacity = "0";
+        }, 10);
+
+        // Hapus elemen setelah selesai animasi
+        setTimeout(() => {
+          spark.remove();
+        }, 800);
+
+        // --- TAMBAHKAN ASAP ---
+        // Asap muncul lebih jarang daripada percikan
+        if (Math.random() > 0.6) {
+          const smoke = document.createElement("div");
+          smoke.style.position = "absolute";
+          smoke.style.width = Math.random() * 15 + 8 + "px"; // Ukuran asap
+          smoke.style.height = smoke.style.width;
+          smoke.style.left = x + (Math.random() - 0.5) * 20 + "px";
+          smoke.style.top = y + (Math.random() - 0.5) * 20 + "px";
+          smoke.style.background = `rgba(138, 143, 154, 0.25)`; // Warna asap
+          smoke.style.borderRadius = "50%";
+          smoke.style.filter = "blur(5px)"; // Efek buram agar seperti asap
+          smoke.style.pointerEvents = "none";
+          smoke.style.zIndex = "4";
+
+          // Animasi (asap naik dan memudar)
+          smoke.style.transition = `transform ${Math.random() * 1.5 + 1.5}s ease-out, opacity ${Math.random() * 1.5 + 1.5}s ease-out`;
+          smoke.style.opacity = "0.7";
+
+          document.body.appendChild(smoke);
+
+          setTimeout(() => {
+            const riseDistance = Math.random() * -100 - 50; // Jarak naik
+            smoke.style.transform = `translateY(${riseDistance}px) scale(3)`; // Membesar saat naik
+            smoke.style.opacity = "0";
+          }, 10);
+
+          setTimeout(() => {
+            smoke.remove();
+          }, 3000);
+        }
+      }
+    };
+
+    // Dengarkan gerakan mouse di seluruh halaman
+    window.addEventListener("mousemove", createCursorTrail);
+  </script>
+</body>
+</html>
